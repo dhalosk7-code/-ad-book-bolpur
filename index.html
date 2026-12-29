@@ -95,7 +95,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const endStr=localDate(end);
   const [{data,error},{data:occupancy,error:occupancyError}]=await Promise.all([
    client.from('ad_slot_settings').select('booking_date,capacity').eq('ad_type',type).gte('booking_date',start).lte('booking_date',endStr).order('booking_date'),
-   client.rpc('public_booking_occupancy',{p_ad_type:type,p_start_date:start,p_end_date:endStr})
+   client.from('ad_bookings').select('start_date,end_date').eq('ad_type',type).eq('status','confirmed').lte('start_date',endStr).gte('end_date',start)
   ]);
   if(error) throw error;
   if(occupancyError) throw occupancyError;
