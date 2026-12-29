@@ -35,7 +35,7 @@ label{display:block;font-weight:750;margin:14px 0 6px}input,select,textarea{widt
 <article class="card"><div class="icon">🎬</div><h3>ভিডিও বিজ্ঞাপন</h3><p>ভিডিওর মাধ্যমে আপনার প্রচারের পরিকল্পনা জানান।</p></article></div>
 <div class="notice"><strong>বিজ্ঞাপনের মূল্য:</strong> প্রতিটি বিজ্ঞাপনের বর্তমান মূল্য জানতে WhatsApp-এ যোগাযোগ করুন। মূল্য নিশ্চিত না হওয়া পর্যন্ত কোনো দাম দেখানো হচ্ছে না।</div></section>
 <section id="booking"><h2 class="section-title">বুকিংয়ের অনুরোধ পাঠান</h2><p class="sub">তথ্য পূরণ করে পাঠালে WhatsApp-এ আপনার বুকিংয়ের বার্তা তৈরি হবে।</p>
-<form class="booking" id="bookingForm"><label for="name">আপনার সম্পূর্ণ নাম *</label><input id="name" required maxlength="80" placeholder="আপনার নাম"><label for="phone">মোবাইল নম্বর *</label><input id="phone" required inputmode="tel" maxlength="15" placeholder="আপনার মোবাইল নম্বর"><label for="type">বিজ্ঞাপনের ধরন *</label><select id="type" required><option value="">একটি নির্বাচন করুন</option><option value="Banner">ব্যানার বিজ্ঞাপন</option><option value="Hoarding">হোর্ডিং বিজ্ঞাপন</option><option value="Tricycle">Tricycle Advertising</option><option value="Video">ভিডিও বিজ্ঞাপন</option></select><label for="startDate">বিজ্ঞাপন শুরুর তারিখ *</label><input id="startDate" type="date" required><label for="duration">বিজ্ঞাপনের মেয়াদ *</label><select id="duration" required><option value="">মেয়াদ নির্বাচন করুন</option><option value="7 দিন">৭ দিন</option><option value="21 দিন">২১ দিন</option><option value="30 দিন">৩০ দিন</option></select><small>তারিখ ও স্লট WhatsApp-এ যাচাই করে বুকিং নিশ্চিত করা হবে।</small><label for="details">অতিরিক্ত বিবরণ</label><textarea id="details" rows="4" maxlength="1000" placeholder="আপনার প্রয়োজন, জায়গা বা সময় সম্পর্কে লিখুন"></textarea><small>এটি বুকিংয়ের অনুরোধ, চূড়ান্ত বুকিং নিশ্চিতকরণ নয়।</small><button type="submit">WhatsApp-এ বুকিংয়ের অনুরোধ পাঠান</button></form></section>
+<form class="booking" id="bookingForm"><label for="name">আপনার সম্পূর্ণ নাম *</label><input id="name" required maxlength="80" placeholder="আপনার নাম"><label for="phone">মোবাইল নম্বর *</label><input id="phone" required inputmode="tel" maxlength="15" placeholder="আপনার মোবাইল নম্বর"><label for="type">বিজ্ঞাপনের ধরন *</label><select id="type" required><option value="">একটি নির্বাচন করুন</option><option value="Banner">ব্যানার বিজ্ঞাপন</option><option value="Hoarding">হোর্ডিং বিজ্ঞাপন</option><option value="Tricycle">Tricycle Advertising</option><option value="Video">ভিডিও বিজ্ঞাপন</option></select><label for="startDate">বিজ্ঞাপন শুরুর তারিখ *</label><input id="startDate" type="date" required><label for="duration">বিজ্ঞাপনের মেয়াদ *</label><select id="duration" required><option value="">মেয়াদ নির্বাচন করুন</option><option value="7 দিন">৭ দিন</option><option value="21 দিন">২১ দিন</option><option value="30 দিন">৩০ দিন</option></select><small>তারিখ ও স্লট WhatsApp-এ যাচাই করে বুকিং নিশ্চিত করা হবে।</small><label for="details">অতিরিক্ত বিবরণ</label><textarea id="details" rows="4" maxlength="1000" placeholder="আপনার প্রয়োজন, জায়গা বা সময় সম্পর্কে লিখুন"></textarea><p id="bookingAvailability" role="status" aria-live="polite">বিজ্ঞাপনের ধরন, শুরুর তারিখ ও মেয়াদ বেছে নিয়ে স্লট যাচাই করুন।</p><small>স্লটের সংখ্যা প্রতিদিনের অ্যাডমিন আপডেট অনুযায়ী দেখানো হবে। WhatsApp-এ পাঠালেও বুকিং নিশ্চিত হবে না; অ্যাডমিন নিশ্চিত করবেন।</small><button id="bookingSubmit" type="submit">স্লট যাচাই করে WhatsApp-এ অনুরোধ পাঠান</button></form></section>
 
 <section id="availability"><h2 class="section-title">স্লটের অবস্থা</h2><p class="sub">নির্বাচিত বিজ্ঞাপন ও তারিখ অনুযায়ী অ্যাডমিনের আপডেট করা স্লট দেখা যাবে।</p><div class="booking"><label for="checkType">বিজ্ঞাপনের ধরন</label><select id="checkType"><option value="banner">Banner</option><option value="hoarding">Hoarding</option><option value="tricycle">Tricycle</option><option value="video">Video</option></select><label for="checkDate">শুরুর তারিখ</label><input id="checkDate" type="date"><label for="checkDays">মেয়াদ</label><select id="checkDays"><option value="7">৭ দিন</option><option value="21">২১ দিন</option><option value="30">৩০ দিন</option></select><button id="checkAvailability" type="button">স্লট পরীক্ষা করুন</button><p id="availabilityResult" aria-live="polite"></p></div></section>
 <section id="admin"><h2 class="section-title">অ্যাডমিন প্যানেল</h2><p class="sub">শুধুমাত্র অনুমোদিত অ্যাডমিন লগইন করে প্রতিদিনের স্লট আপডেট করতে পারবেন। বুকিং ডেটাবেসে সংরক্ষণ হয় না, তাই WhatsApp-এ বুকিং নিশ্চিত হলে এখানে অবশিষ্ট স্লট নিজে আপডেট করবেন।</p><div class="booking"><div id="adminLogin"><label for="adminEmail">অ্যাডমিন ইমেল</label><input id="adminEmail" type="email" autocomplete="username"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password"><button id="adminSignIn" type="button">অ্যাডমিন লগইন</button><p id="adminMessage" aria-live="polite">অ্যাডমিন অ্যাকাউন্ট আগে Supabase Authentication-এ তৈরি এবং অনুমোদিত তালিকায় যুক্ত থাকতে হবে।</p></div><div id="adminTools" hidden><p id="adminWelcome">অ্যাডমিন হিসেবে লগইন করা হয়েছে।</p><label for="slotType">বিজ্ঞাপনের ধরন</label><select id="slotType"><option value="banner">Banner</option><option value="hoarding">Hoarding</option><option value="tricycle">Tricycle</option><option value="video">Video</option></select><label for="slotDate">তারিখ</label><input id="slotDate" type="date"><label for="slotCapacity">ঐ দিনের উপলব্ধ স্লট সংখ্যা</label><input id="slotCapacity" type="number" min="0" max="10000" value="0"><button id="saveSlot" type="button">স্লট সংরক্ষণ করুন</button><button id="adminSignOut" type="button" style="background:#7f1d1d">লগআউট</button><p id="slotMessage" aria-live="polite"></p></div></div></section>
@@ -43,7 +43,7 @@ label{display:block;font-weight:750;margin:14px 0 6px}input,select,textarea{widt
 </main><footer>© <span id="year"></span> AD BOOK BOLPUR. সর্বস্বত্ব সংরক্ষিত।</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),type=document.getElementById('type').value,startDate=document.getElementById('startDate').value,duration=document.getElementById('duration').value,details=document.getElementById('details').value.trim();if(!name||!phone||!type||!startDate||!duration){alert('অনুগ্রহ করে প্রয়োজনীয় তথ্য পূরণ করুন।');return;}const message=`AD BOOK BOLPUR - বুকিংয়ের অনুরোধ\nনাম: ${name}\nমোবাইল: ${phone}\nবিজ্ঞাপনের ধরন: ${type}\nশুরুর তারিখ: ${startDate}\nমেয়াদ: ${duration}\nঅতিরিক্ত বিবরণ: ${details||'দেওয়া হয়নি'}\n\nএটি একটি বুকিংয়ের অনুরোধ; স্লট যাচাই করে WhatsApp-এ নিশ্চিত করা হবে。`;window.open('https://wa.me/919614335904?text='+encodeURIComponent(message),'_blank','noopener');});
+
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -54,6 +54,40 @@ document.getElementById('bookingForm').addEventListener('submit',function(e){e.p
  const $=id=>document.getElementById(id);
  const fmt=d=>{const x=new Date(d+'T00:00:00');return x.toLocaleDateString('bn-IN');};
  const localDate=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;};
+ const adLabels={banner:'Banner',hoarding:'Hoarding',tricycle:'Tricycle',video:'Video'};
+ async function readAvailability(type,start,days){
+  const end=new Date(start+'T00:00:00');end.setDate(end.getDate()+days-1);
+  const endStr=localDate(end);
+  const {data,error}=await client.from('ad_slot_settings').select('booking_date,capacity').eq('ad_type',type).gte('booking_date',start).lte('booking_date',endStr).order('booking_date');
+  if(error) throw error;
+  const map=new Map((data||[]).map(r=>[r.booking_date,Number(r.capacity)]));
+  const daily=[];
+  for(let i=0;i<days;i++){const d=new Date(start+'T00:00:00');d.setDate(d.getDate()+i);const key=localDate(d);daily.push({date:key,capacity:map.has(key)?map.get(key):null});}
+  return daily;
+ }
+ function availabilityText(daily){
+  const missing=daily.filter(x=>x.capacity===null||x.capacity<=0);
+  if(missing.length) return {ok:false,text:'নির্বাচিত সময়ের সব দিনের স্লট পাওয়া যাচ্ছে না। যেসব দিনের তথ্য নেই বা স্লট ০: '+missing.map(x=>fmt(x.date)).join(', ')+'. অনুগ্রহ করে অন্য তারিখ বেছে নিন বা WhatsApp-এ যোগাযোগ করুন।'};
+  const min=Math.min(...daily.map(x=>x.capacity));
+  return {ok:true,min,text:'স্লট উপলব্ধ: পুরো নির্বাচিত মেয়াদে প্রতিদিন অন্তত '+min+'টি স্লট খালি আছে।\n'+daily.map(x=>fmt(x.date)+': '+x.capacity+'টি').join(' • ')};
+ }
+ $('bookingForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const out=$('bookingAvailability'),btn=$('bookingSubmit');
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),type=$('type').value,startDate=$('startDate').value,durationLabel=$('duration').value,days=Number(durationLabel.split(' ')[0]),details=$('details').value.trim();
+  if(!name||!phone||!type||!startDate||!days){out.textContent='অনুগ্রহ করে সব প্রয়োজনীয় তথ্য পূরণ করুন।';return;}
+  if(startDate<today){out.textContent='আজকের আগের তারিখ বেছে নেওয়া যাবে না।';return;}
+  btn.disabled=true;btn.textContent='স্লট পরীক্ষা হচ্ছে…';out.textContent='নির্বাচিত সব দিনের স্লট পরীক্ষা করা হচ্ছে…';
+  try{
+   const daily=await readAvailability(type.toLowerCase(),startDate,days);
+   const result=availabilityText(daily);out.textContent=result.text;
+   if(!result.ok)return;
+   const message='AD BOOK BOLPUR - বুকিংয়ের অনুরোধ\nনাম: '+name+'\nমোবাইল: '+phone+'\nবিজ্ঞাপনের ধরন: '+adLabels[type.toLowerCase()]+'\nশুরুর তারিখ: '+startDate+'\nমেয়াদ: '+days+' দিন\nস্লট যাচাই: পুরো মেয়াদে প্রতিদিন অন্তত '+result.min+'টি স্লট অ্যাডমিনের আপডেট অনুযায়ী খালি\nঅতিরিক্ত বিবরণ: '+(details||'দেওয়া হয়নি')+'\n\nএটি বুকিংয়ের অনুরোধ, নিশ্চিত বুকিং নয়। অ্যাডমিনের WhatsApp নিশ্চিতকরণের পরই বুকিং চূড়ান্ত হবে।';
+   window.open('https://wa.me/919614335904?text='+encodeURIComponent(message),'_blank','noopener');
+  }catch(err){out.textContent='এই মুহূর্তে স্লট যাচাই করা যাচ্ছে না। পরে চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।';}
+  finally{btn.disabled=false;btn.textContent='স্লট যাচাই করে WhatsApp-এ অনুরোধ পাঠান';}
+ });
+
  const today=localDate(new Date());
  $('startDate').min=today;
  $('checkDate').min=today;
@@ -61,15 +95,9 @@ document.getElementById('bookingForm').addEventListener('submit',function(e){e.p
  $('checkAvailability').addEventListener('click',async()=>{
   const type=$('checkType').value,start=$('checkDate').value,days=Number($('checkDays').value),out=$('availabilityResult');
   if(!start){out.textContent='অনুগ্রহ করে শুরুর তারিখ দিন।';return;}
-  const end=new Date(start+'T00:00:00');end.setDate(end.getDate()+days-1);
-  const endStr=localDate(end);
   out.textContent='স্লট পরীক্ষা হচ্ছে…';
-  const {data,error}=await client.from('ad_slot_settings').select('booking_date,capacity').eq('ad_type',type).gte('booking_date',start).lte('booking_date',endStr).order('booking_date');
-  if(error){out.textContent='এখন স্লটের তথ্য পাওয়া যাচ্ছে না। WhatsApp-এ যোগাযোগ করুন।';return;}
-  const map=new Map((data||[]).map(r=>[r.booking_date,r.capacity]));
-  const missing=[];for(let i=0;i<days;i++){const d=new Date(start+'T00:00:00');d.setDate(d.getDate()+i);const key=localDate(d);if(!map.has(key)||map.get(key)<=0)missing.push(fmt(key));}
-  if(missing.length){out.textContent='এই মেয়াদে সব দিনের স্লট খালি নেই বা অ্যাডমিন এখনো তথ্য দেননি। WhatsApp-এ নিশ্চিত করুন।';}
-  else{out.textContent='অ্যাডমিনের আপডেট অনুযায়ী নির্বাচিত '+days+' দিনের প্রতিদিন স্লট উপলব্ধ। এটি চূড়ান্ত বুকিং নিশ্চিতকরণ নয়।';}
+  try{const daily=await readAvailability(type,start,days);out.textContent=availabilityText(daily).text;}
+  catch(error){out.textContent='এখন স্লটের তথ্য পাওয়া যাচ্ছে না। WhatsApp-এ যোগাযোগ করুন।';}
  });
  async function refreshAdmin(){
   const {data:{user}}=await client.auth.getUser();
