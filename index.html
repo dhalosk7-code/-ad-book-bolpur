@@ -136,7 +136,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    const daily=await readAvailability(type.toLowerCase(),startDate,days);
    const result=showAvailability(out,daily);
    if(!result.ok)return;
-   const {error:saveError}=await client.from('ad_bookings').insert({customer_name:name,customer_phone:phone,ad_type:type.toLowerCase(),start_date:startDate,duration_days:days,details,status:'pending'});
+   const {error:saveError}=await client.from('ad_bookings').insert({customer_name:name,customer_phone:phone,ad_type:type.toLowerCase(),start_date:startDate,duration_days:days,details});
    if(saveError){out.textContent='আপনার অনুরোধ ডেটাবেসে সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন বা সরাসরি WhatsApp-এ যোগাযোগ করুন।';return;}
    const message='AD BOOK BOLPUR - বুকিংয়ের অনুরোধ\nনাম: '+name+'\nমোবাইল: '+phone+'\nবিজ্ঞাপনের ধরন: '+adLabels[type.toLowerCase()]+'\nশুরুর তারিখ: '+startDate+'\nমেয়াদ: '+days+' দিন\nস্লট যাচাই: পুরো মেয়াদে প্রতিদিন অন্তত '+result.min+'টি স্লট অ্যাডমিনের আপডেট অনুযায়ী খালি\nঅতিরিক্ত বিবরণ: '+(details||'দেওয়া হয়নি')+'\n\nএটি বুকিংয়ের অনুরোধ, নিশ্চিত বুকিং নয়। অ্যাডমিনের WhatsApp নিশ্চিতকরণের পরই বুকিং চূড়ান্ত হবে।';
    $('bookingAvailability').textContent='আপনার বুকিংয়ের অনুরোধ ডেটাবেসে সংরক্ষিত হয়েছে। WhatsApp খুলছে…';window.location.href='https://wa.me/919614335904?text='+encodeURIComponent(message);
