@@ -140,7 +140,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
    const {error:saveError}=await client.from('ad_bookings').insert({customer_name:name,customer_phone:phone,ad_type:type.toLowerCase(),start_date:startDate,duration_days:days,details,status:'pending'});
    if(saveError){out.textContent='আপনার অনুরোধ ডেটাবেসে সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন বা সরাসরি WhatsApp-এ যোগাযোগ করুন।';return;}
    const message='AD BOOK BOLPUR - বুকিংয়ের অনুরোধ\nনাম: '+name+'\nমোবাইল: '+phone+'\nবিজ্ঞাপনের ধরন: '+adLabels[type.toLowerCase()]+'\nশুরুর তারিখ: '+startDate+'\nমেয়াদ: '+days+' দিন\nস্লট যাচাই: পুরো মেয়াদে প্রতিদিন অন্তত '+result.min+'টি স্লট অ্যাডমিনের আপডেট অনুযায়ী খালি\nঅতিরিক্ত বিবরণ: '+(details||'দেওয়া হয়নি')+'\n\nএটি বুকিংয়ের অনুরোধ, নিশ্চিত বুকিং নয়। অ্যাডমিনের WhatsApp নিশ্চিতকরণের পরই বুকিং চূড়ান্ত হবে।';
-   window.open('https://wa.me/919614335904?text='+encodeURIComponent(message),'_blank','noopener');
+   $('bookingAvailability').textContent='আপনার বুকিংয়ের অনুরোধ ডেটাবেসে সংরক্ষিত হয়েছে। WhatsApp খুলছে…';window.location.href='https://wa.me/919614335904?text='+encodeURIComponent(message);
   }catch(err){out.textContent='এই মুহূর্তে স্লট যাচাই করা যাচ্ছে না। পরে চেষ্টা করুন অথবা WhatsApp-এ যোগাযোগ করুন।';}
   finally{btn.disabled=false;btn.textContent='স্লট যাচাই করে WhatsApp-এ অনুরোধ পাঠান';}
  });
@@ -226,7 +226,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   if(!date||!Number.isInteger(capacity)||capacity<0||capacity>10000){$('slotMessage').textContent='সঠিক তারিখ ও স্লট সংখ্যা দিন।';return;}
   $('saveSlot').disabled=true;$('slotMessage').textContent='সংরক্ষণ হচ্ছে…';
   const {error}=await client.from('ad_slot_settings').upsert({ad_type:$('slotType').value,booking_date:date,capacity,updated_at:new Date().toISOString()},{onConflict:'ad_type,booking_date'});
-  $('slotMessage').textContent=error?'সংরক্ষণ হয়নি। আবার চেষ্টা করুন।':'স্লট সংরক্ষণ হয়েছে।';
+  $('slotMessage').textContent=error?(String(error.message||'').includes('Capacity cannot be lower')?'নিশ্চিত বুকিং যতটি আছে, তার চেয়ে কম স্লট করা যাবে না।':'স্লট সংরক্ষণ হয়নি। আবার চেষ্টা করুন।'):'স্লট সংরক্ষণ হয়েছে।';
   $('saveSlot').disabled=false;
  });
  $('adminSignOut').addEventListener('click',async()=>{await client.auth.signOut();await refreshAdmin();});
