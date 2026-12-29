@@ -93,15 +93,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
  async function readAvailability(type,start,days){
   const end=new Date(start+'T00:00:00');end.setDate(end.getDate()+days-1);
   const endStr=localDate(end);
-  const [{data,error},{data:confirmed,error:bookingError}]=await Promise.all([
+  const [{data,error},{data:occupancy,error:occupancyError}]=await Promise.all([
    client.from('ad_slot_settings').select('booking_date,capacity').eq('ad_type',type).gte('booking_date',start).lte('booking_date',endStr).order('booking_date'),
-   client.from('ad_bookings').select('start_date,end_date').eq('ad_type',type).eq('status','confirmed').lte('start_date',endStr).gte('end_date',start)
+   client.rpc('public_booking_occupancy',{p_ad_type:type,p_start_date:start,p_end_date:endStr})
   ]);
   if(error) throw error;
-  if(bookingError) throw bookingError;
+  if(occupancyError) throw occupancyError;
   const map=new Map((data||[]).map(r=>[r.booking_date,Number(r.capacity)]));
-  const confirmedCounts=new Map();
-  (confirmed||[]).forEach(b=>{const first=new Date(b.start_date+'T00:00:00'),last=new Date(b.end_date+'T00:00:00');for(let d=new Date(first);d<=last;d.setDate(d.getDate()+1)){const k=localDate(d);confirmedCounts.set(k,(confirmedCounts.get(k)||0)+1);}});
+  const confirmedCounts=new Map((occupancy||[]).map(r=>[r.booking_date,Number(r.confirmed_count)]));
   const daily=[];
   for(let i=0;i<days;i++){const d=new Date(start+'T00:00:00');d.setDate(d.getDate()+i);const key=localDate(d);daily.push({date:key,capacity:map.has(key)?Math.max(0,map.get(key)-(confirmedCounts.get(key)||0)):null});}
   return daily;
