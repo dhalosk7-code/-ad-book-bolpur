@@ -100,7 +100,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
   if(error) throw error;
   if(occupancyError) throw occupancyError;
   const map=new Map((data||[]).map(r=>[r.booking_date,Number(r.capacity)]));
-  const confirmedCounts=new Map((occupancy||[]).map(r=>[r.booking_date,Number(r.confirmed_count)]));
+  const confirmedCounts=new Map();
+  (occupancy||[]).forEach(r=>{
+   const bookingStart=r.start_date>start?r.start_date:start;
+   const bookingEnd=r.end_date<endStr?r.end_date:endStr;
+   const cursor=new Date(bookingStart+'T00:00:00');
+   const last=new Date(bookingEnd+'T00:00:00');
+   while(cursor<=last){const key=localDate(cursor);confirmedCounts.set(key,(confirmedCounts.get(key)||0)+1);cursor.setDate(cursor.getDate()+1);}
+  });
   const daily=[];
   for(let i=0;i<days;i++){const d=new Date(start+'T00:00:00');d.setDate(d.getDate()+i);const key=localDate(d);daily.push({date:key,capacity:map.has(key)?Math.max(0,map.get(key)-(confirmedCounts.get(key)||0)):null});}
   return daily;
