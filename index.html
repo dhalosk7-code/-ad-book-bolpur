@@ -91,26 +91,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
  const localDate=d=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;};
  const adLabels={banner:'Banner',hoarding:'Hoarding',tricycle:'Tricycle',video:'Video'};
  async function readAvailability(type,start,days){
-  const end=new Date(start+'T00:00:00');end.setDate(end.getDate()+days-1);
-  const endStr=localDate(end);
-  const [{data,error},{data:occupancy,error:occupancyError}]=await Promise.all([
-   client.from('ad_slot_settings').select('booking_date,capacity').eq('ad_type',type).gte('booking_date',start).lte('booking_date',endStr).order('booking_date'),
-   client.from('ad_bookings').select('start_date,end_date').eq('ad_type',type).eq('status','confirmed').lte('start_date',endStr).gte('end_date',start)
-  ]);
-  if(error) throw error;
-  if(occupancyError) throw occupancyError;
-  const map=new Map((data||[]).map(r=>[r.booking_date,Number(r.capacity)]));
-  const confirmedCounts=new Map();
-  (occupancy||[]).forEach(r=>{
-   const bookingStart=r.start_date>start?r.start_date:start;
-   const bookingEnd=r.end_date<endStr?r.end_date:endStr;
-   const cursor=new Date(bookingStart+'T00:00:00');
-   const last=new Date(bookingEnd+'T00:00:00');
-   while(cursor<=last){const key=localDate(cursor);confirmedCounts.set(key,(confirmedCounts.get(key)||0)+1);cursor.setDate(cursor.getDate()+1);}
+  const {data,error}=await client.rpc('get_ad_slot_availability',{
+   p_ad_type:type,p_start_date:start,p_duration_days:days
   });
-  const daily=[];
-  for(let i=0;i<days;i++){const d=new Date(start+'T00:00:00');d.setDate(d.getDate()+i);const key=localDate(d);daily.push({date:key,capacity:map.has(key)?Math.max(0,map.get(key)-(confirmedCounts.get(key)||0)):null});}
-  return daily;
+  if(error) throw error;
+  return (data||[]).map(row=>({
+   date:row.booking_date,
+   capacity:row.available===null?null:Number(row.available)
+  }));
  }
  function showAvailability(element,daily){
   const missing=daily.filter(x=>x.capacity===null).length;
@@ -137,6 +125,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const out=$('bookingAvailability'),btn=$('bookingSubmit');
   const name=$('name').value.trim(),phone=$('phone').value.trim(),type=$('type').value,startDate=$('startDate').value,durationLabel=$('duration').value,days=Number(durationLabel.split(' ')[0]),details=$('details').value.trim();
   if(!name||!phone||!type||!startDate||!days){out.textContent='অনুগ্রহ করে সব প্রয়োজনীয় তথ্য পূরণ করুন।';return;}
+  if(!/^[0-9+()\\s-]{7,15}$/.test(phone)){out.textContent='সঠিক মোবাইল নম্বর লিখুন।';return;}
   if(startDate<today){out.textContent='আজকের আগের তারিখ বেছে নেওয়া যাবে না।';return;}
   btn.disabled=true;btn.textContent='স্লট পরীক্ষা হচ্ছে…';out.textContent='নির্বাচিত সব দিনের স্লট পরীক্ষা করা হচ্ছে…';
   try{
