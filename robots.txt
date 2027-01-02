@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dhalosk7-code.github.io/-ad-book-bolpur/sitemap.xml
-Sitemap: https://dhalosk7-code.github.io/-ad-book-bolpur/sitemap.txt
